@@ -1,0 +1,18 @@
+<div class="container">
+    <div *ngIf="isLoggedIn()" class="app-header d-flex justify-content-between align-items-center py-3">
+      <div class="d-flex align-items-center">
+        <h4 class="mb-0">🎬 Movie Theatre</h4>
+      </div>
+      <div class="d-flex align-items-center">
+        <button pButton type="button" class="p-button-info me-2" (click)="router.navigate(['/movies'])">
+          <i class="pi pi-shopping-cart"></i>
+          <span class="ms-2">Cart</span>
+          <span class="badge bg-danger ms-2">{{ cart.getTotalItems() }}</span>
+        </button>
+        <button pButton type="button" label="Logout" class="p-button-danger" (click)="logout()"></button>
+      </div>
+    </div>
+  
+    <router-outlet></router-outlet>
+  </div>
+  

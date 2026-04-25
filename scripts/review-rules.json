@@ -1,0 +1,81 @@
+{
+    "reviewPrompts": {
+      "codeQuality": "Analyze the following code changes for code quality issues. Focus on:\n1. Code complexity and readability\n2. Proper naming conventions\n3. Code duplication\n4. Best practices adherence\n5. Performance implications\n\nProvide specific line-by-line feedback in JSON format with severity (LOW, MEDIUM, HIGH, CRITICAL).",
+      "sonarTechnicalDebt": "Review the following code for SonarQube technical debt violations:\n1. Code smells (complexity, duplication, maintainability)\n2. Bug-prone patterns\n3. Security vulnerabilities\n4. Angular-specific anti-patterns\n5. TypeScript best practices\n\nReturn issues in JSON format with: {\"type\": \"debt|bug|vulnerability\", \"severity\": \"INFO|MINOR|MAJOR|CRITICAL\", \"line\": number, \"message\": \"description\", \"suggestion\": \"fix\"}",
+      "security": "Perform a security review on the following code:\n1. Authentication/Authorization issues\n2. Input validation vulnerabilities\n3. XSS and injection risks\n4. Sensitive data exposure\n5. Insecure dependencies usage\n\nReport critical security issues immediately.",
+      "angular": "Review Angular/TypeScript-specific concerns:\n1. Component lifecycle issues\n2. Memory leaks (unsubscribed observables)\n3. Change detection problems\n4. Improper dependency injection\n5. Template performance issues\n6. RxJS misuse and subscription handling\n\nProvide actionable recommendations."
+    },
+    "severityThresholds": {
+      "blockCommit": ["CRITICAL"],
+      "warnCommit": ["HIGH", "MAJOR"],
+      "infoOnly": ["MEDIUM", "MINOR", "LOW", "INFO"]
+    },
+    "filePatterns": {
+      "typescript": [".ts", ".tsx"],
+      "template": [".html"],
+      "style": [".css", ".scss", ".sass", ".less"],
+      "config": [".json", ".yml", ".yaml"],
+      "scripts": [".js", ".mjs", ".cjs"]
+    },
+    "excludePatterns": [
+      "node_modules/",
+      "dist/",
+      "build/",
+      "coverage/",
+      ".angular/",
+      "*.spec.ts",
+      "*.test.ts",
+      "*.min.js",
+      "*.min.css",
+      "package-lock.json",
+      "yarn.lock"
+    ],
+    "maxFileSizeKB": 100,
+    "maxFilesPerCommit": 20,
+    "responseFormat": {
+      "expected": "json",
+      "structure": {
+        "issues": [
+          {
+            "file": "string",
+            "line": "number",
+            "type": "debt|bug|vulnerability|smell",
+            "severity": "INFO|MINOR|MAJOR|HIGH|CRITICAL",
+            "message": "string",
+            "suggestion": "string",
+            "category": "quality|security|performance|maintainability"
+          }
+        ],
+        "summary": {
+          "totalIssues": "number",
+          "criticalCount": "number",
+          "highCount": "number",
+          "recommendation": "BLOCK|WARN|PASS"
+        }
+      }
+    },
+    "customRules": {
+      "angular": [
+        "Check for proper OnDestroy implementation with unsubscribe or takeUntil for all manual subscriptions.",
+        "Verify trackBy functions in *ngFor loops on large lists to improve performance.",
+        "Ensure ChangeDetectionStrategy.OnPush is used where appropriate.",
+        "Check for potential memory leaks in services and components (e.g., not clearing intervals/timeouts).",
+        "Validate proper async pipe usage instead of manual subscription when reasonable."
+      ],
+      "typescript": [
+        "Enforce strict type checking and avoid 'any' where possible.",
+        "Check for unreachable code and dead code.",
+        "Validate proper error handling in async/await and Promise chains.",
+        "Review function complexity (cyclomatic complexity < 10 where possible).",
+        "Check for proper null/undefined handling and use of optional chaining."
+      ],
+      "security": [
+        "Check for hardcoded credentials, API keys, or tokens.",
+        "Validate proper sanitization and encoding of user-controlled inputs.",
+        "Check for potential XSS in Angular templates (bypassSecurityTrust*, [innerHTML], etc.).",
+        "Review HTTP calls for secure usage (HTTPS endpoints, proper headers).",
+        "Ensure no sensitive data is logged or exposed in error messages."
+      ]
+    }
+  }
+  

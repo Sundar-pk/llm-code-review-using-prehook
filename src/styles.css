@@ -1,0 +1,35 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+    padding: 1rem;
+    background: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .app-header {
+    margin-bottom: 1rem;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Custom card styling */
+  .card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  /* PrimeNG overrides */
+  .p-card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .p-card .p-card-header {
+    padding: 1rem;
+  }
+  
+  .p-card .p-card-content {
+    padding: 0 1rem 1rem 1rem;
+  }
+  
